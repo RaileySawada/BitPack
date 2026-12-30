@@ -1,0 +1,4 @@
+LIBRARY BitPackShell
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

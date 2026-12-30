@@ -1,0 +1,22 @@
+[package]
+name = "bitpack-engine"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+zip = { version = "9.10", default-features = false, features = ["deflate", "aes-crypto"] }
+tempfile = "3"
+sevenz-rust2 = { version = "0.30", default-features = false, features = ["compress", "bzip2", "deflate", "ppmd", "aes256"] }
+tar = "0.4"
+flate2 = "1"
+bzip2 = "0.6"
+lzma-rust2 = { version = "0.27", default-features = false, features = ["std", "encoder", "xz"] }
+zeroize = "1"
+getrandom = "0.4"
+fs4 = { version = "1", default-features = false, features = ["sync"] }
+zstd = { version = "0.14", default-features = false }
+lz4_flex = "0.14"
+

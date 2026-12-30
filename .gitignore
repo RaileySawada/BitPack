@@ -1,0 +1,102 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Frontend build output and caches
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Rust build output (native host, engine, CLI, and nested build workspaces)
+target/
+**/target/
+
+# Generated Tauri capability schemas; keep customized native Android sources
+/src-tauri/gen/schemas/
+
+# Android/Gradle build output and machine-local configuration
+**/.gradle/
+**/.kotlin/
+**/.cxx/
+**/.externalNativeBuild/
+**/local.properties
+/src-tauri/gen/android/build/
+/src-tauri/gen/android/app/build/
+/src-tauri/gen/android/buildSrc/build/
+
+# Signing credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+keystore.properties
+
+# Generated application packages; executable/test fixtures are not globally ignored
+*.apk
+*.aab
+*.msi
+*.msix
+*.AppImage
+*.deb
+*.rpm
+*.dmg
+
+# Development logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables (keep the sanitized example, if present)
+.env
+.env.*
+!.env.example
+
+# Test, coverage, benchmark, and profiling output
+/coverage/
+/test-results/
+/playwright-report/
+/benchmark-results/
+/benchmarks/*.json
+/test-output/
+/test-artifacts/
+.nyc_output/
+*.profraw
+*.profdata
+perf.data
+perf.data.old
+flamegraph.svg
+
+# Temporary development files
+/tmp/
+/temp/
+/.cache/
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak
+*.swp
+*.swo
+*.dmp
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE-generated files
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

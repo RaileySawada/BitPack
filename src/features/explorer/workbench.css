@@ -1,0 +1,344 @@
+.sidebar-pane {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 0;
+  max-width: 55vw;
+}
+.sidebar-pane > .sidebar {
+  width: 100%;
+}
+.sidebar-resizer {
+  position: absolute;
+  inset: 0 -3px 0 auto;
+  width: 6px;
+  z-index: 20;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.sidebar-resizer:hover,
+.sidebar-resizer:focus-visible,
+.resizing .sidebar-resizer {
+  background: var(--accent);
+  box-shadow: 0 0 8px #6a9fff35;
+}
+.application:has(.resizing) {
+  user-select: none;
+  cursor: col-resize;
+}
+.tree-row {
+  margin: 2px 7px;
+  border-radius: 6px;
+  height: 30px;
+}
+.tree-row.active {
+  background: var(--blue-soft);
+  box-shadow: none;
+}
+.tree-row.active .tree-label {
+  font-weight: 500;
+}
+.tree-row.active .tree-folder-icon {
+  color: var(--accent);
+  fill-opacity: 0.16;
+}
+.editor-tabs {
+  height: 44px;
+  padding: 5px 10px;
+  gap: 7px;
+}
+.folder-tab-list {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+.folder-tab {
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  background: transparent;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+.folder-tab.is-active {
+  background: var(--raised);
+}
+.folder-tab > button[role="tab"] {
+  height: 32px;
+  padding: 0 10px;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 95px;
+  max-width: 210px;
+}
+.folder-tab.is-active > button[role="tab"] {
+  color: var(--text);
+  font-weight: 500;
+}
+.folder-tab > button[role="tab"] span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-tab .close-folder-tab {
+  height: 23px;
+  width: 23px;
+  padding: 0;
+  color: var(--muted);
+  border-radius: 6px;
+}
+.editor-tabs > .new-folder-tab {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 5px;
+  border-radius: 7px;
+}
+.file-type-icon {
+  flex-shrink: 0;
+}
+.tree-row.drop-highlight,
+.folder-tab.drop-highlight {
+  background: var(--blue-soft);
+  color: var(--accent);
+  filter: brightness(1.2);
+}
+.file-row[draggable="true"] {
+  cursor: grab;
+}
+.file-row[draggable="true"]:active {
+  cursor: grabbing;
+}
+.transfer-notice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: var(--blue-soft);
+  color: var(--text);
+  font-size: 12px;
+}
+.transfer-notice button {
+  background: transparent;
+  border: 0;
+  padding: 2px;
+}
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.title-bar .command-center {
+  height: 28px;
+  flex-basis: 480px;
+  justify-content: flex-start;
+  gap: 9px;
+  border-radius: 7px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--raised);
+  box-shadow: none;
+}
+.command-center > span {
+  flex: 1;
+  text-align: left;
+}
+.command-center > kbd {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 9px;
+}
+.title-bar .command-center:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+}
+.navigation .address {
+  overflow: visible;
+  cursor: text;
+  border-radius: 6px;
+}
+.address.address-editing {
+  background: var(--raised);
+  box-shadow: none;
+}
+.address > svg {
+  flex-shrink: 0;
+}
+.address > button {
+  flex-shrink: 0;
+}
+.address-history {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: -1px;
+  right: -1px;
+  z-index: 30;
+  max-height: 330px;
+  overflow: auto;
+  padding: 5px;
+  background: var(--raised);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 12px 35px #0006;
+  cursor: default;
+}
+.address-hint {
+  padding: 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.address-history > button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 9px;
+  border: 0;
+  border-radius: 5px;
+  font-size: 12px;
+  background: transparent;
+}
+.address-history > button[aria-selected="true"] {
+  background: var(--blue-soft);
+}
+.address-history > button span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  white-space: nowrap;
+}
+.address-history small {
+  color: var(--muted);
+}
+.folder-filter {
+  padding-inline: 10px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--surface);
+}
+.folder-filter:focus-within {
+  background: var(--raised);
+  box-shadow: none;
+}
+.folder-filter > button {
+  padding: 2px;
+}
+dialog:has(.location-search) {
+  width: 640px;
+  margin: 64px auto auto;
+}
+.location-search {
+  padding: 0 12px 10px;
+}
+.quick-search-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--accent);
+  background: var(--raised);
+}
+.quick-search-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  font-size: 13px;
+  box-shadow: none;
+}
+.quick-search-input kbd {
+  color: var(--muted);
+  font-size: 10px;
+}
+.quick-search-results {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-block: 8px;
+}
+.quick-search-results > button {
+  width: 100%;
+  border: 0;
+  padding: 9px 10px;
+  gap: 12px;
+  justify-content: flex-start;
+  border-radius: 6px;
+  text-align: left;
+}
+.quick-search-results > button[aria-selected="true"] {
+  background: var(--blue-soft);
+}
+.quick-search-results > button > svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.quick-search-results > button > span {
+  min-width: 0;
+}
+.quick-search-results strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+.quick-search-results small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+.location-search > footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 4px 0;
+  border-top: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+@media (max-width: 760px) {
+  .sidebar-pane {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(280px, 80vw) !important;
+    max-width: none;
+    z-index: 15;
+  }
+  .sidebar-pane > .sidebar {
+    position: static;
+  }
+  .sidebar-resizer {
+    display: none;
+  }
+  .command-center > kbd {
+    display: none;
+  }
+  .location-search > footer span {
+    display: none;
+  }
+}
+
+/* Compound controls own their focus indicator; their inputs stay visually quiet. */
+.address input.ui-input,
+.folder-filter input.ui-input,
+.quick-search-input input.ui-input {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+.quick-search-input:focus-within {
+  box-shadow: inset 0 -1px var(--accent);
+}
